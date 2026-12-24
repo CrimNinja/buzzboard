@@ -1,0 +1,4 @@
+# Your saved boards, the running game and the host key
+data/
+node_modules/
+.DS_Store

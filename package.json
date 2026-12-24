@@ -1,0 +1,14 @@
+{
+  "name": "buzzboard",
+  "version": "1.0.0",
+  "description": "Host a Jeopardy-style quiz from your laptop; players buzz in from their phone browser.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
