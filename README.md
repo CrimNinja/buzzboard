@@ -1,14 +1,29 @@
 # Buzzboard
 
+[![Tests](https://github.com/CrimNinja/buzzboard/actions/workflows/test.yml/badge.svg)](https://github.com/CrimNinja/buzzboard/actions/workflows/test.yml)
+
 Host a Jeopardy-style quiz from your Windows or Mac laptop. Players scan a QR code and buzz in from
 their phone's browser: no app, no account.
 
+![The big screen, showing the clue board and scores](docs/board.png)
+
+| You run the game | Players buzz in |
+| --- | --- |
+| ![The host page, with the answer and Right and Wrong buttons](docs/host.png) | <img src="docs/phone.png" alt="A phone showing the clue and a large green Buzz button" width="240"> |
+
+- **Nothing to install for players.** They scan, type a name and play.
+- **Bring your own questions** as CSV or JSON, or write them in the built-in editor.
+- **The full game:** Daily Doubles, several rounds, and a final with wagers and answers typed on phones.
+- **Forgiving:** undo, editable scores, and games that survive a restart or a dropped phone.
+- **Runs on your laptop.** No cloud service, no dependencies, and it works without internet.
+
 ## Start
 
+1. Download this repository (**Code > Download ZIP**, then unzip it) or clone it.
 1. Install [Node.js](https://nodejs.org) 22 or newer. Only the host needs it, once. There is nothing else to install.
-2. Windows: double-click `start.bat`. Mac: double-click `start.command`
+1. Windows: double-click `start.bat`. Mac: double-click `start.command`
    (the first time, macOS may want you to right-click it and choose Open).
-3. Your browser opens the host page. If the firewall asks about Node.js, allow it, or phones can't connect.
+1. Your browser opens the host page. If the firewall asks about Node.js, allow it, or phones can't connect.
 
 Then click **Open big screen**, put that window on the projector or share it in your call, and press **Start game**.
 
@@ -88,3 +103,7 @@ No dependencies and no build step. `npm start` runs it (`-- --port 5000 --no-ope
 - `src/app.js`: HTTP and WebSocket server around the game; `src/ws.js` is the WebSocket protocol
 - `public/`: the three pages, plus `board.js` (file formats, shared with the server)
 - `data/`: your boards, the running game and the host key; not in git
+
+## License
+
+[MIT](LICENSE). Buzzboard is a hobby project, not affiliated with or endorsed by the makers of Jeopardy!
