@@ -88,24 +88,32 @@ export function createApp({ store }) {
     if (closed) return;
     broadcast();
     saveTimer ??= setTimeout(flush, 200);
+    armDeadline();
+  }
+
+  // Locks the final when its time is up, asking again if the timer fired a touch early.
+  function armDeadline() {
     clearTimeout(deadlineTimer);
-    if (game.s.phase === 'finalAnswer') {
-      deadlineTimer = setTimeout(() => game.tick() && changed(), Math.max(0, game.s.deadline - Date.now()) + 5);
-    }
+    if (closed || game.s.phase !== 'finalAnswer') return;
+    deadlineTimer = setTimeout(() => (game.tick() ? changed() : armDeadline()), Math.max(1, game.s.deadline - game.now()));
+  }
+
+  // A real buzz during the early-tap penalty counts as soon as the penalty is over.
+  // Timers can fire a touch before the clock gets there, so keep asking until it has.
+  function buzzWhenUnlocked(c, clue) {
+    setTimeout(() => {
+      if (closed || !c.playerId || game.s.current !== clue) return;
+      const result = game.buzz(c.playerId);
+      if (result === 'won') changed();
+      else if (result === 'locked') buzzWhenUnlocked(c, clue);
+    }, Math.max(1, game.lockedUntil.get(c.playerId) - game.now()));
   }
 
   const playerHandlers = {
     buzz: (c) => {
       const result = game.buzz(c.playerId);
-      if (result === 'locked') {
-        // A real buzz during the early-tap penalty counts as soon as the penalty is over.
-        const clue = game.s.current;
-        setTimeout(() => {
-          if (c.playerId && game.s.current === clue && game.buzz(c.playerId) === 'won') changed();
-        }, game.lockedUntil.get(c.playerId) - Date.now());
-        return false;
-      }
-      if (result !== 'won') c.conn.send({ type: 'buzz', result });
+      if (result === 'locked') buzzWhenUnlocked(c, game.s.current);
+      else if (result !== 'won') c.conn.send({ type: 'buzz', result });
       return result === 'won';
     },
     wager: (c, m) => game.playerWager(c.playerId, m.amount),
@@ -262,7 +270,7 @@ export function createApp({ store }) {
     }
   }, HEARTBEAT_MS);
 
-  if (game.s.phase === 'finalAnswer') changed(); // re-arm the clock after a restart
+  armDeadline(); // a restart may have interrupted the final
 
   return {
     server,

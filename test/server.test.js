@@ -204,3 +204,39 @@ test('join address: LAN by default, host can override, players never see it', as
   const ann = await connect(port, { role: 'player', token: 'a'.repeat(20), name: 'Ann' });
   assert.equal('joinUrl' in (await ann.phase('lobby')).state, false);
 });
+
+// Timers can fire slightly before the wall clock reaches their due time. Freezing the
+// game's clock exaggerates that: the timer fires while the clock says "not yet".
+test('a timer that fires early never loses a buzz or stalls the final', async (t) => {
+  const { app, port, api } = await setup(t);
+  let now = Date.now();
+  app.game.now = () => now;
+  const { id } = await (await api('boards', 'POST', { ...board, final: { category: 'F', clue: 'f', answer: 'a' } })).json();
+  const host = await connect(port, { role: 'host', key: app.hostKey });
+  const ann = await connect(port, { role: 'player', token: 'a'.repeat(20), name: 'Ann' });
+  await ann.phase('lobby');
+  host.host('start', { board: id });
+  host.host('pick', { cat: 0, row: 0 });
+  await ann.phase('clue');
+  ann.send({ type: 'buzz' });
+  await ann.until((m) => m.type === 'buzz');
+  host.host('open');
+  await ann.phase('open');
+  ann.send({ type: 'buzz' });
+  await new Promise((r) => setTimeout(r, 350));
+  assert.equal(app.game.s.phase, 'open');
+  now += 250;
+  const { state } = await host.phase('buzzed');
+
+  host.host('judge', { id: state.current.buzzed, correct: true });
+  host.host('back');
+  host.host('startFinal');
+  await host.phase('finalWager');
+  app.game.s.settings.finalSeconds = 0.1;
+  host.host('finalClue');
+  await host.phase('finalAnswer');
+  await new Promise((r) => setTimeout(r, 200));
+  assert.equal(app.game.s.phase, 'finalAnswer');
+  now += 100;
+  await host.phase('finalJudge');
+});
