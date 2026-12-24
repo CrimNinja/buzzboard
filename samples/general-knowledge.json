@@ -1,0 +1,370 @@
+{
+  "title": "General Knowledge",
+  "rounds": [
+    {
+      "name": "Round 1",
+      "categories": [
+        {
+          "name": "Outer Space",
+          "clues": [
+            {
+              "value": 200,
+              "clue": "The planet known as the Red Planet",
+              "answer": "Mars",
+              "dailyDouble": false
+            },
+            {
+              "value": 400,
+              "clue": "The star at the centre of our solar system",
+              "answer": "The Sun",
+              "dailyDouble": false
+            },
+            {
+              "value": 600,
+              "clue": "This planet has the Great Red Spot, a storm wider than Earth",
+              "answer": "Jupiter",
+              "dailyDouble": false
+            },
+            {
+              "value": 800,
+              "clue": "In 1969 he became the first person to walk on the Moon",
+              "answer": "Neil Armstrong",
+              "dailyDouble": false
+            },
+            {
+              "value": 1000,
+              "clue": "The galaxy on course to meet the Milky Way in a few billion years",
+              "answer": "Andromeda",
+              "dailyDouble": false
+            }
+          ]
+        },
+        {
+          "name": "Animal Kingdom",
+          "clues": [
+            {
+              "value": 200,
+              "clue": "The tallest living land animal",
+              "answer": "Giraffe",
+              "dailyDouble": false
+            },
+            {
+              "value": 400,
+              "clue": "The only mammals capable of true powered flight",
+              "answer": "Bats",
+              "dailyDouble": false
+            },
+            {
+              "value": 600,
+              "clue": "An octopus has this many hearts",
+              "answer": "Three",
+              "dailyDouble": false
+            },
+            {
+              "value": 800,
+              "clue": "A group of crows is known by this sinister name",
+              "answer": "A murder",
+              "dailyDouble": false
+            },
+            {
+              "value": 1000,
+              "clue": "This Australian egg-laying mammal has a duck-like bill",
+              "answer": "Platypus",
+              "dailyDouble": false
+            }
+          ]
+        },
+        {
+          "name": "On the Menu",
+          "clues": [
+            {
+              "value": 200,
+              "clue": "The main ingredient of hummus",
+              "answer": "Chickpeas",
+              "dailyDouble": false
+            },
+            {
+              "value": 400,
+              "clue": "The Japanese dish of vinegared rice, often served with raw fish",
+              "answer": "Sushi",
+              "dailyDouble": false
+            },
+            {
+              "value": 600,
+              "clue": "The spice that gives a risotto alla milanese its yellow colour",
+              "answer": "Saffron",
+              "dailyDouble": false
+            },
+            {
+              "value": 800,
+              "clue": "A fermented batter of rice and urad dal makes this thin, crisp South Indian pancake",
+              "answer": "Dosa",
+              "dailyDouble": true
+            },
+            {
+              "value": 1000,
+              "clue": "The Korean staple of spicy fermented vegetables, often napa cabbage",
+              "answer": "Kimchi",
+              "dailyDouble": false
+            }
+          ]
+        },
+        {
+          "name": "Tech Talk",
+          "clues": [
+            {
+              "value": 200,
+              "clue": "The \"www\" at the start of a web address stands for this",
+              "answer": "World Wide Web",
+              "dailyDouble": false
+            },
+            {
+              "value": 400,
+              "clue": "The number of bits in a byte",
+              "answer": "Eight",
+              "dailyDouble": false
+            },
+            {
+              "value": 600,
+              "clue": "Linus Torvalds created Linux and this version control system",
+              "answer": "Git",
+              "dailyDouble": false
+            },
+            {
+              "value": 800,
+              "clue": "The language that styles web pages, shortened to three letters",
+              "answer": "CSS",
+              "dailyDouble": false
+            },
+            {
+              "value": 1000,
+              "clue": "She is often called the first programmer for her notes on the Analytical Engine",
+              "answer": "Ada Lovelace",
+              "dailyDouble": false
+            }
+          ]
+        },
+        {
+          "name": "Word Play",
+          "clues": [
+            {
+              "value": 200,
+              "clue": "A word that reads the same backwards, like \"level\"",
+              "answer": "Palindrome",
+              "dailyDouble": false
+            },
+            {
+              "value": 400,
+              "clue": "A word that means the opposite of another",
+              "answer": "Antonym",
+              "dailyDouble": false
+            },
+            {
+              "value": 600,
+              "clue": "The only letter that does not appear in any US state name",
+              "answer": "Q",
+              "dailyDouble": false
+            },
+            {
+              "value": 800,
+              "clue": "\"Listen\" can be rearranged into this quiet word",
+              "answer": "Silent",
+              "dailyDouble": false
+            },
+            {
+              "value": 1000,
+              "clue": "A sentence that uses every letter of the alphabet",
+              "answer": "Pangram",
+              "dailyDouble": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Round 2",
+      "categories": [
+        {
+          "name": "Around the World",
+          "clues": [
+            {
+              "value": 400,
+              "clue": "The longest river in South America",
+              "answer": "The Amazon",
+              "dailyDouble": false
+            },
+            {
+              "value": 800,
+              "clue": "The smallest country in the world by area",
+              "answer": "Vatican City",
+              "dailyDouble": false
+            },
+            {
+              "value": 1200,
+              "clue": "The desert that covers much of northern Africa",
+              "answer": "The Sahara",
+              "dailyDouble": true
+            },
+            {
+              "value": 1600,
+              "clue": "The only country that borders both Portugal and France",
+              "answer": "Spain",
+              "dailyDouble": false
+            },
+            {
+              "value": 2000,
+              "clue": "The strait separating Asia and North America",
+              "answer": "Bering Strait",
+              "dailyDouble": false
+            }
+          ]
+        },
+        {
+          "name": "At the Movies",
+          "clues": [
+            {
+              "value": 400,
+              "clue": "The 1997 James Cameron film about a doomed ocean liner",
+              "answer": "Titanic",
+              "dailyDouble": false
+            },
+            {
+              "value": 800,
+              "clue": "The fictional African homeland of Black Panther",
+              "answer": "Wakanda",
+              "dailyDouble": false
+            },
+            {
+              "value": 1200,
+              "clue": "The studio behind Spirited Away and My Neighbour Totoro",
+              "answer": "Studio Ghibli",
+              "dailyDouble": false
+            },
+            {
+              "value": 1600,
+              "clue": "He directed Jaws, E.T. and Jurassic Park",
+              "answer": "Steven Spielberg",
+              "dailyDouble": false
+            },
+            {
+              "value": 2000,
+              "clue": "In 2020 this Korean film became the first not in English to win the Best Picture Oscar",
+              "answer": "Parasite",
+              "dailyDouble": false
+            }
+          ]
+        },
+        {
+          "name": "The Lab",
+          "clues": [
+            {
+              "value": 400,
+              "clue": "The chemical symbol for gold",
+              "answer": "Au",
+              "dailyDouble": false
+            },
+            {
+              "value": 800,
+              "clue": "The gas plants take in for photosynthesis",
+              "answer": "Carbon dioxide",
+              "dailyDouble": false
+            },
+            {
+              "value": 1200,
+              "clue": "The hardest naturally occurring substance commonly used in jewellery",
+              "answer": "Diamond",
+              "dailyDouble": false
+            },
+            {
+              "value": 1600,
+              "clue": "The part of the cell often called its powerhouse",
+              "answer": "Mitochondria",
+              "dailyDouble": false
+            },
+            {
+              "value": 2000,
+              "clue": "She won Nobel Prizes in both physics and chemistry",
+              "answer": "Marie Curie",
+              "dailyDouble": false
+            }
+          ]
+        },
+        {
+          "name": "History Class",
+          "clues": [
+            {
+              "value": 400,
+              "clue": "The wall that divided a German city from 1961 to 1989",
+              "answer": "The Berlin Wall",
+              "dailyDouble": false
+            },
+            {
+              "value": 800,
+              "clue": "The ancient Egyptian writing system that used pictures",
+              "answer": "Hieroglyphs",
+              "dailyDouble": false
+            },
+            {
+              "value": 1200,
+              "clue": "The ship that struck an iceberg in April 1912",
+              "answer": "Titanic",
+              "dailyDouble": false
+            },
+            {
+              "value": 1600,
+              "clue": "The Italian city buried by Vesuvius in AD 79",
+              "answer": "Pompeii",
+              "dailyDouble": false
+            },
+            {
+              "value": 2000,
+              "clue": "The 1215 document that limited the power of the English king",
+              "answer": "Magna Carta",
+              "dailyDouble": true
+            }
+          ]
+        },
+        {
+          "name": "Game On",
+          "clues": [
+            {
+              "value": 400,
+              "clue": "The number of squares on a chessboard",
+              "answer": "64",
+              "dailyDouble": false
+            },
+            {
+              "value": 800,
+              "clue": "The plumber who first appeared in Donkey Kong",
+              "answer": "Mario",
+              "dailyDouble": false
+            },
+            {
+              "value": 1200,
+              "clue": "The number of players a football (soccer) team has on the pitch",
+              "answer": "11",
+              "dailyDouble": false
+            },
+            {
+              "value": 1600,
+              "clue": "The falling-block puzzle created by Alexey Pajitnov in 1984",
+              "answer": "Tetris",
+              "dailyDouble": false
+            },
+            {
+              "value": 2000,
+              "clue": "The highest-scoring letters in English Scrabble are Q and this one",
+              "answer": "Z",
+              "dailyDouble": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "final": {
+    "category": "Famous Structures",
+    "clue": "Built for the 1889 World's Fair, it was meant to stand for only 20 years",
+    "answer": "The Eiffel Tower"
+  }
+}

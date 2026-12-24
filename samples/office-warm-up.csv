@@ -1,0 +1,11 @@
+round,category,value,clue,answer,daily_double
+1,Coffee Break,200,"Espresso topped with steamed milk and a thick cap of foam, named after an order of friars",Cappuccino,
+1,Coffee Break,400,"The country that grows more coffee than any other",Brazil,
+1,Coffee Break,600,"Arabica and this hardier, more bitter species make up nearly all coffee sold",Robusta,
+1,Keyboard Shortcuts,200,"Ctrl+Z, or Cmd+Z on a Mac",Undo,
+1,Keyboard Shortcuts,400,"Ctrl+F, or Cmd+F on a Mac",Find,
+1,Keyboard Shortcuts,600,"In most browsers, Ctrl+Shift+T brings back this",The last closed tab,yes
+1,World Capitals,200,"This Finnish capital sits on the Gulf of Finland",Helsinki,
+1,World Capitals,400,"Not Sydney and not Melbourne, but this planned city is Australia's capital",Canberra,
+1,World Capitals,600,"At about 3,650 metres, this Bolivian city is the world's highest seat of government",La Paz,
+Final,Inventions,,"Tim Berners-Lee proposed this in 1989 while working at CERN",The World Wide Web,
