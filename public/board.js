@@ -245,7 +245,8 @@ export function decodeText(bytes) {
 
 export function boardFromFile(filename, bytes) {
   const src = decodeText(bytes).replace(/^\uFEFF/, '');
-  const title = filename.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim() || 'Untitled board';
+  const name = filename.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
+  const title = name ? name[0].toUpperCase() + name.slice(1) : 'Untitled board';
   if (/\.json$/i.test(filename) || /^\s*[{[]/.test(src)) {
     let raw;
     try {

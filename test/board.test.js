@@ -36,7 +36,7 @@ test('CSV round trip keeps the board', () => {
 test('files: windows-1252 fallback and title from filename', () => {
   const src = 'category,clue,answer\nFood,Coffee shop,Caf\u00e9';
   const b = boardFromFile('team_quiz.csv', Uint8Array.from(src, (c) => c.charCodeAt(0)));
-  assert.equal(b.title, 'team quiz');
+  assert.equal(b.title, 'Team quiz');
   assert.equal(b.rounds[0].categories[0].clues[0].answer, 'Caf\u00e9');
 });
 
