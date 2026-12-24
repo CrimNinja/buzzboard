@@ -72,6 +72,11 @@ test('a full clue over real sockets', async (t) => {
   assert.equal((await bob.until((m) => m.type === 'buzz')).result, 'early');
   host.host('open');
   await ann.phase('open');
+  bob.send({ type: 'buzz' }); // still inside the early penalty: must not be lost, only late
+  const late = await host.phase('buzzed');
+  assert.equal(late.state.players.find((p) => p.id === late.state.current.buzzed).name, 'Bob');
+  host.host('undo');
+  await host.phase('open');
   ann.send({ type: 'buzz' });
   const buzzed = await host.phase('buzzed');
   host.host('judge', { id: buzzed.state.current.buzzed, correct: true });

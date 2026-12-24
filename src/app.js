@@ -97,6 +97,14 @@ export function createApp({ store }) {
   const playerHandlers = {
     buzz: (c) => {
       const result = game.buzz(c.playerId);
+      if (result === 'locked') {
+        // A real buzz during the early-tap penalty counts as soon as the penalty is over.
+        const clue = game.s.current;
+        setTimeout(() => {
+          if (c.playerId && game.s.current === clue && game.buzz(c.playerId) === 'won') changed();
+        }, game.lockedUntil.get(c.playerId) - Date.now());
+        return false;
+      }
       if (result !== 'won') c.conn.send({ type: 'buzz', result });
       return result === 'won';
     },
