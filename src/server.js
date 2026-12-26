@@ -5,7 +5,7 @@ import { spawn } from 'node:child_process';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { createApp } from './app.js';
-import { lanAddresses } from './network.js';
+import { lanAddresses, portInUse } from './network.js';
 import { Store } from './store.js';
 
 const { values: args } = parseArgs({
@@ -45,20 +45,29 @@ const listen = (server, port) =>
   });
 
 const wanted = Number(args.port);
+const lastPort = wanted + 20;
+
+// Skip ports that belong to other programs, but stop at one where Buzzboard already runs.
+let port = wanted;
+let running = false;
+while (port < lastPort && (await portInUse(port))) {
+  running = await isBuzzboard(port);
+  if (running) break;
+  port++;
+}
 
 // Double-clicked twice? Just bring the running game back up.
-if (await isBuzzboard(wanted)) {
+if (running) {
   console.log('Buzzboard is already running. Opening the host page.');
-  openBrowser(hostUrl(wanted, store.hostKey()));
+  openBrowser(hostUrl(port, store.hostKey()));
 } else {
   const app = createApp({ store });
-  let port = wanted;
   for (;;) {
     try {
       await listen(app.server, port);
       break;
     } catch (e) {
-      if (!['EADDRINUSE', 'EACCES'].includes(e.code) || port >= wanted + 20) throw e;
+      if (!['EADDRINUSE', 'EACCES'].includes(e.code) || port >= lastPort) throw e;
       port++;
     }
   }

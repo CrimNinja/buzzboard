@@ -1,6 +1,7 @@
-// Works out which address phones should use to reach this computer.
+// Works out which address phones should use to reach this computer, and which ports are free.
 
 import dgram from 'node:dgram';
+import net from 'node:net';
 import os from 'node:os';
 
 const VIRTUAL = /vethernet|wsl|hyper-v|virtualbox|vmware|vmnet|docker|bridge|tailscale|zerotier|loopback|utun|tun|tap|vpn/i;
@@ -17,6 +18,24 @@ function defaultRouteAddress() {
     sock.on('error', () => done(null));
     sock.connect(53, '1.1.1.1', () => done(sock.address().address));
   });
+}
+
+// Whether something already answers on this port of this computer. Listening is not
+// enough to find out: macOS lets us take 0.0.0.0:4242 while another program holds
+// 127.0.0.1:4242 or [::1]:4242, and "localhost" would then open that program.
+export async function portInUse(port) {
+  const answers = (host) =>
+    new Promise((resolve) => {
+      const sock = net.connect({ host, port });
+      const done = (v) => {
+        sock.destroy();
+        resolve(v);
+      };
+      sock.setTimeout(1000, () => done(false));
+      sock.on('connect', () => done(true));
+      sock.on('error', () => done(false));
+    });
+  return (await Promise.all(['127.0.0.1', '::1'].map(answers))).includes(true);
 }
 
 // Best guess first.
