@@ -52,7 +52,7 @@ window and press Enter. Copies made with `git clone` are not blocked.
 1. Click the clue a player picks and read it out.
 2. Press `Space` to open the buzzers. Tapping early costs a player a quarter of a second.
 3. The first to buzz answers out loud. Press `Y` for right or `N` for wrong; a wrong answer reopens the buzzers for the others.
-4. `R` shows the answer when nobody knows, and `Space` returns to the board. `Ctrl+Z` undoes nearly anything.
+4. `R` shows the answer when nobody knows, and `Space` returns to the board. `Ctrl+Z` (`Cmd+Z` on a Mac) undoes nearly anything.
 
 Daily Double wagers, final wagers and final answers are entered on the phones. Players need a positive score
 to take part in the final. You can correct any score by typing over it.
