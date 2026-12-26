@@ -21,8 +21,8 @@ their phone's browser: no app, no account.
 
 1. Download this repository (**Code > Download ZIP**, then unzip it) or clone it.
 1. Install [Node.js](https://nodejs.org) 22 or newer. Only the host needs it, once. There is nothing else to install.
-1. Windows: double-click `start.bat`. Mac: double-click `start.command`
-   (the first time, macOS may want you to right-click it and choose Open).
+1. Windows: double-click `start.bat`. Mac: double-click `start.command`.
+   If macOS blocks it the first time, see [Mac says it can't be opened](#mac-says-it-cant-be-opened).
 1. Your browser opens the host page. If the firewall asks about Node.js, allow it, or phones can't connect.
 
 Then click **Open big screen**, put that window on the projector or share it in your call, and press **Start game**.
@@ -35,6 +35,17 @@ Then click **Open big screen**, put that window on the projector or share it in 
 
 With a single mirrored display, open "Run the game from your own phone" on the host page before you start
 sharing, and control the game from there.
+
+### Mac says it can't be opened
+
+macOS blocks scripts downloaded with a browser until you allow them. You only need to do this once:
+
+1. Double-click `start.command`, then click **Done** (not Move to Trash).
+1. Open **System Settings > Privacy & Security**, scroll down to the message about `start.command` and click **Open Anyway**.
+   On macOS 14 or older you can instead right-click the file and choose **Open**.
+
+Or skip the warning by starting it from Terminal: type `bash ` (with a space), drag `start.command` into the
+window and press Enter. Copies made with `git clone` are not blocked.
 
 ## How a game runs
 
